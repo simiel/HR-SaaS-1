@@ -348,5 +348,35 @@ export class PayrollService {
 
     return payslips;
   }
+
+  async getPayrollRuns(tenantId: string) {
+    return this.prisma.payrollRun.findMany({
+      where: { tenantId },
+      include: {
+        createdBy: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+        approvedBy: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+        _count: {
+          select: {
+            payslips: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
 }
 

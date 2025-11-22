@@ -37,6 +37,13 @@ export class PayrollController {
     return this.payrollService.finalizePayrollRun(tenantId, id, req.user.id);
   }
 
+  @Get('runs')
+  @Roles('PAYROLL_OFFICER', 'TENANT_ADMIN', 'HR_ADMIN')
+  @ApiOperation({ summary: 'Get payroll runs' })
+  getPayrollRuns(@TenantId() tenantId: string) {
+    return this.payrollService.getPayrollRuns(tenantId);
+  }
+
   @Get('payslips')
   @ApiOperation({ summary: 'Get payslips' })
   getPayslips(@TenantId() tenantId: string, @Query('employeeId') employeeId?: string) {
