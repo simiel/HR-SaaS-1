@@ -21,7 +21,7 @@ export class PayrollController {
   createPayrollRun(
     @TenantId() tenantId: string,
     @Body() createDto: CreatePayrollRunDto,
-    @Request() req
+    @Request() req: any
   ) {
     return this.payrollService.createPayrollRun(tenantId, createDto, req.user.id);
   }
@@ -32,7 +32,7 @@ export class PayrollController {
   finalize(
     @TenantId() tenantId: string,
     @Param('id') id: string,
-    @Request() req
+    @Request() req: any
   ) {
     return this.payrollService.finalizePayrollRun(tenantId, id, req.user.id);
   }

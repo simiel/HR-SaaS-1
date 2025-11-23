@@ -42,7 +42,25 @@ export class EmployeesService {
       data: {
         tenantId,
         employeeCode,
-        ...createEmployeeDto,
+        firstName: createEmployeeDto.firstName,
+        lastName: createEmployeeDto.lastName,
+        otherNames: createEmployeeDto.otherNames,
+        email: createEmployeeDto.email,
+        phone: createEmployeeDto.phone,
+        dateOfBirth: createEmployeeDto.dateOfBirth ? new Date(createEmployeeDto.dateOfBirth) : null,
+        gender: createEmployeeDto.gender,
+        maritalStatus: createEmployeeDto.maritalStatus,
+        nationalIdType: createEmployeeDto.nationalIdType,
+        nationalIdNumber: createEmployeeDto.nationalIdNumber,
+        address: createEmployeeDto.address,
+        emergencyContacts: createEmployeeDto.emergencyContacts,
+        hireDate: new Date(createEmployeeDto.hireDate),
+        probationEndDate: createEmployeeDto.probationEndDate ? new Date(createEmployeeDto.probationEndDate) : null,
+        employmentType: createEmployeeDto.employmentType as any,
+        jobPositionId: createEmployeeDto.jobPositionId,
+        departmentId: createEmployeeDto.departmentId,
+        teamId: createEmployeeDto.teamId,
+        managerId: createEmployeeDto.managerId,
       },
       include: {
         department: true,
@@ -146,9 +164,20 @@ export class EmployeesService {
   ) {
     const oldEmployee = await this.findOne(tenantId, id);
 
+    const updateData: any = {};
+    if (updateEmployeeDto.firstName !== undefined) updateData.firstName = updateEmployeeDto.firstName;
+    if (updateEmployeeDto.lastName !== undefined) updateData.lastName = updateEmployeeDto.lastName;
+    if (updateEmployeeDto.phone !== undefined) updateData.phone = updateEmployeeDto.phone;
+    if (updateEmployeeDto.address !== undefined) updateData.address = updateEmployeeDto.address;
+    if (updateEmployeeDto.emergencyContacts !== undefined) updateData.emergencyContacts = updateEmployeeDto.emergencyContacts;
+    if (updateEmployeeDto.jobPositionId !== undefined) updateData.jobPositionId = updateEmployeeDto.jobPositionId;
+    if (updateEmployeeDto.departmentId !== undefined) updateData.departmentId = updateEmployeeDto.departmentId;
+    if (updateEmployeeDto.managerId !== undefined) updateData.managerId = updateEmployeeDto.managerId;
+    if (updateEmployeeDto.status !== undefined) updateData.status = updateEmployeeDto.status as any;
+
     const employee = await this.prisma.employee.update({
       where: { id },
-      data: updateEmployeeDto,
+      data: updateData,
       include: {
         department: true,
         jobPosition: true,

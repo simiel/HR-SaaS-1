@@ -4,14 +4,14 @@ import { IsDateString } from 'class-validator';
 export class CreatePayrollRunDto {
   @ApiProperty()
   @IsDateString()
-  periodStart: string;
+  periodStart!: string;
 
   @ApiProperty()
   @IsDateString()
-  periodEnd: string;
+  periodEnd!: string;
 
   @ApiProperty()
   @IsDateString()
-  payDate: string;
+  payDate!: string;
 }
 

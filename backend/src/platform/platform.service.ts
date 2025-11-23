@@ -60,7 +60,7 @@ export class PlatformService {
 
     // Log impersonation
     await this.auditService.log({
-      actorUserId: platformUserId,
+      platformActorId: platformUserId,
       actorType: 'PLATFORM_USER',
       actionType: 'IMPERSONATE_TENANT',
       entityType: 'Tenant',

@@ -4,24 +4,24 @@ import { IsEmail, IsString, MinLength, IsArray, IsOptional, IsBoolean } from 'cl
 export class CreateUserDto {
   @ApiProperty()
   @IsEmail()
-  email: string;
+  email!: string;
 
   @ApiProperty()
   @IsString()
   @MinLength(8)
-  password: string;
+  password!: string;
 
   @ApiProperty()
   @IsString()
-  firstName: string;
+  firstName!: string;
 
   @ApiProperty()
   @IsString()
-  lastName: string;
+  lastName!: string;
 
   @ApiProperty({ type: [String] })
   @IsArray()
-  roleIds: string[];
+  roleIds!: string[];
 }
 
 export class UpdateUserDto {

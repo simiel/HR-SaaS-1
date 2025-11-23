@@ -11,11 +11,11 @@ import {
 export class CreateTenantDto {
   @ApiProperty()
   @IsString()
-  name: string;
+  name!: string;
 
   @ApiProperty()
   @IsString()
-  slug: string;
+  slug!: string;
 
   @ApiProperty({ required: false })
   @IsOptional()
@@ -50,20 +50,20 @@ export class CreateTenantDto {
   // Admin user details
   @ApiProperty()
   @IsEmail()
-  adminEmail: string;
+  adminEmail!: string;
 
   @ApiProperty()
   @IsString()
   @MinLength(8)
-  adminPassword: string;
+  adminPassword!: string;
 
   @ApiProperty()
   @IsString()
-  adminFirstName: string;
+  adminFirstName!: string;
 
   @ApiProperty()
   @IsString()
-  adminLastName: string;
+  adminLastName!: string;
 }
 
 export class UpdateTenantDto {

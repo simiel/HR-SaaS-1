@@ -16,11 +16,11 @@ export class CreateEmployeeDto {
 
   @ApiProperty()
   @IsString()
-  firstName: string;
+  firstName!: string;
 
   @ApiProperty()
   @IsString()
-  lastName: string;
+  lastName!: string;
 
   @ApiProperty({ required: false })
   @IsOptional()
@@ -29,7 +29,7 @@ export class CreateEmployeeDto {
 
   @ApiProperty()
   @IsEmail()
-  email: string;
+  email!: string;
 
   @ApiProperty({ required: false })
   @IsOptional()
@@ -73,7 +73,7 @@ export class CreateEmployeeDto {
 
   @ApiProperty()
   @IsDateString()
-  hireDate: string;
+  hireDate!: string;
 
   @ApiProperty({ required: false })
   @IsOptional()

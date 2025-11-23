@@ -4,20 +4,20 @@ import { IsString, IsDateString, IsNumber, IsOptional, Min } from 'class-validat
 export class CreateTimesheetDto {
   @ApiProperty()
   @IsString()
-  employeeId: string;
+  employeeId!: string;
 
   @ApiProperty()
   @IsDateString()
-  periodStart: string;
+  periodStart!: string;
 
   @ApiProperty()
   @IsDateString()
-  periodEnd: string;
+  periodEnd!: string;
 
   @ApiProperty()
   @IsNumber()
   @Min(0)
-  hoursWorked: number;
+  hoursWorked!: number;
 
   @ApiProperty({ required: false })
   @IsOptional()

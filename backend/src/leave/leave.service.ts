@@ -51,7 +51,7 @@ export class LeaveService {
       },
     });
 
-    if (!balance || balance.balance < days) {
+    if (!balance || balance.balance.toNumber() < days) {
       throw new BadRequestException('Insufficient leave balance');
     }
 

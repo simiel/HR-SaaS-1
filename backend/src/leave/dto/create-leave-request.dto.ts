@@ -4,19 +4,19 @@ import { IsString, IsDateString, IsOptional } from 'class-validator';
 export class CreateLeaveRequestDto {
   @ApiProperty()
   @IsString()
-  employeeId: string;
+  employeeId!: string;
 
   @ApiProperty()
   @IsString()
-  leaveTypeId: string;
+  leaveTypeId!: string;
 
   @ApiProperty()
   @IsDateString()
-  startDate: string;
+  startDate!: string;
 
   @ApiProperty()
   @IsDateString()
-  endDate: string;
+  endDate!: string;
 
   @ApiProperty({ required: false })
   @IsOptional()

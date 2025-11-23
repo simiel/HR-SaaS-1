@@ -103,7 +103,7 @@ export default function DashboardPage() {
                     <dd className="text-lg font-medium text-gray-900">
                       {leaveRequests?.length || 0}
                     </dd>
-                  </div>
+                  </dl>
                 </div>
               </div>
             </div>
@@ -133,7 +133,7 @@ export default function DashboardPage() {
                     <dd className="text-lg font-medium text-gray-900">
                       {notifications?.length || 0}
                     </dd>
-                  </div>
+                  </dl>
                 </div>
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-    </TenantLayout>
+      </TenantLayout>
     </ProtectedRoute>
   );
 }

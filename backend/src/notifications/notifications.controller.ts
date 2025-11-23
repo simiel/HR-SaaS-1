@@ -13,7 +13,7 @@ export class NotificationsController {
 
   @Get()
   @ApiOperation({ summary: 'Get notifications' })
-  findAll(@Request() req, @Query('isRead') isRead?: string) {
+  findAll(@Request() req: any, @Query('isRead') isRead?: string) {
     return this.notificationsService.findAll(req.user.id, {
       isRead: isRead === 'true' ? true : isRead === 'false' ? false : undefined,
     });
@@ -21,7 +21,7 @@ export class NotificationsController {
 
   @Patch(':id/read')
   @ApiOperation({ summary: 'Mark notification as read' })
-  markAsRead(@Request() req, @Param('id') id: string) {
+  markAsRead(@Request() req: any, @Param('id') id: string) {
     return this.notificationsService.markAsRead(req.user.id, id);
   }
 }

@@ -32,7 +32,7 @@ export class EmployeesController {
   create(
     @TenantId() tenantId: string,
     @Body() createEmployeeDto: CreateEmployeeDto,
-    @Request() req
+    @Request() req: any
   ) {
     return this.employeesService.create(tenantId, createEmployeeDto, req.user.id);
   }
@@ -56,7 +56,7 @@ export class EmployeesController {
     @TenantId() tenantId: string,
     @Param('id') id: string,
     @Body() updateEmployeeDto: UpdateEmployeeDto,
-    @Request() req
+    @Request() req: any
   ) {
     return this.employeesService.update(tenantId, id, updateEmployeeDto, req.user.id);
   }
@@ -64,7 +64,7 @@ export class EmployeesController {
   @Delete(':id')
   @Roles('TENANT_ADMIN', 'HR_ADMIN')
   @ApiOperation({ summary: 'Delete employee' })
-  remove(@TenantId() tenantId: string, @Param('id') id: string, @Request() req) {
+  remove(@TenantId() tenantId: string, @Param('id') id: string, @Request() req: any) {
     return this.employeesService.remove(tenantId, id, req.user.id);
   }
 }

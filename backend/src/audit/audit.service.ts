@@ -8,6 +8,7 @@ export class AuditService {
   async log(data: {
     tenantId?: string;
     actorUserId?: string;
+    platformActorId?: string;
     actorType?: 'USER' | 'PLATFORM_USER' | 'SYSTEM';
     actionType: string;
     entityType: string;
@@ -22,7 +23,8 @@ export class AuditService {
       data: {
         tenantId: data.tenantId,
         actorUserId: data.actorUserId,
-        actorType: data.actorType || (data.actorUserId ? 'USER' : 'SYSTEM'),
+        platformActorId: data.platformActorId,
+        actorType: data.actorType || (data.actorUserId ? 'USER' : data.platformActorId ? 'PLATFORM_USER' : 'SYSTEM'),
         actionType: data.actionType,
         entityType: data.entityType,
         entityId: data.entityId,

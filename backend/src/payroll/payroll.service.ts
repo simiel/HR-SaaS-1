@@ -92,7 +92,7 @@ export class PayrollService {
       });
 
       // Create payroll items for earnings
-      for (const item of employee.salaryStructure.items.filter((i) => i.type === 'EARNING')) {
+      for (const item of employee.salaryStructure.items.filter((i: any) => i.type === 'EARNING')) {
         const amount = item.percentage
           ? employee.salaryStructure.baseSalary.mul(item.percentage).div(100)
           : item.amount;
@@ -111,7 +111,7 @@ export class PayrollService {
       }
 
       // Create payroll items for deductions
-      for (const item of employee.salaryStructure.items.filter((i) => i.type === 'DEDUCTION')) {
+      for (const item of employee.salaryStructure.items.filter((i: any) => i.type === 'DEDUCTION')) {
         const amount = item.percentage
           ? employee.salaryStructure.baseSalary.mul(item.percentage).div(100)
           : item.amount;
@@ -164,7 +164,7 @@ export class PayrollService {
     let deductions = new Decimal(0);
 
     // Calculate earnings
-    for (const item of employee.salaryStructure.items.filter((i) => i.type === 'EARNING')) {
+    for (const item of employee.salaryStructure.items.filter((i: any) => i.type === 'EARNING')) {
       const amount = item.percentage
         ? baseSalary.mul(item.percentage).div(100)
         : item.amount;
@@ -228,7 +228,7 @@ export class PayrollService {
     }
 
     // Calculate other deductions
-    for (const item of employee.salaryStructure.items.filter((i) => i.type === 'DEDUCTION')) {
+    for (const item of employee.salaryStructure.items.filter((i: any) => i.type === 'DEDUCTION')) {
       const amount = item.percentage
         ? baseSalary.mul(item.percentage).div(100)
         : item.amount;

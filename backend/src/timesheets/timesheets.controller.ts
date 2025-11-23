@@ -19,7 +19,7 @@ export class TimesheetsController {
   create(
     @TenantId() tenantId: string,
     @Body() createDto: CreateTimesheetDto,
-    @Request() req
+    @Request() req: any
   ) {
     return this.timesheetsService.create(tenantId, createDto, req.user.id);
   }

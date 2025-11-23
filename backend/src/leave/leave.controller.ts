@@ -21,7 +21,7 @@ export class LeaveController {
   create(
     @TenantId() tenantId: string,
     @Body() createDto: CreateLeaveRequestDto,
-    @Request() req
+    @Request() req: any
   ) {
     return this.leaveService.createLeaveRequest(tenantId, createDto, req.user.id);
   }
@@ -39,7 +39,7 @@ export class LeaveController {
     @TenantId() tenantId: string,
     @Param('id') id: string,
     @Body() body: { comment?: string },
-    @Request() req
+    @Request() req: any
   ) {
     return this.leaveService.approveLeaveRequest(tenantId, id, req.user.id, body.comment);
   }

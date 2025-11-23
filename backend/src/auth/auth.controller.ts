@@ -26,7 +26,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Login user' })
   @ApiResponse({ status: 200, description: 'Login successful' })
   @ApiResponse({ status: 401, description: 'Invalid credentials' })
-  async login(@Request() req, @Body() loginDto: LoginDto) {
+  async login(@Request() req: any, @Body() loginDto: LoginDto) {
     return this.authService.login(req.user);
   }
 
@@ -36,7 +36,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Refresh access token' })
   @ApiBearerAuth()
   @ApiResponse({ status: 200, description: 'Token refreshed' })
-  async refresh(@Request() req) {
+  async refresh(@Request() req: any) {
     return this.authService.refreshToken(req.user);
   }
 
@@ -63,7 +63,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Get current user profile' })
   @ApiBearerAuth()
   @ApiResponse({ status: 200, description: 'User profile' })
-  async getProfile(@Request() req) {
+  async getProfile(@Request() req: any) {
     return {
       data: req.user,
     };

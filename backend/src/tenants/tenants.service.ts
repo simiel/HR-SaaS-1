@@ -19,6 +19,7 @@ export class TenantsService {
 
     const hashedPassword = await argon2.hash(createTenantDto.adminPassword);
 
+    // Create tenant first
     const tenant = await this.prisma.tenant.create({
       data: {
         name: createTenantDto.name,
@@ -26,44 +27,16 @@ export class TenantsService {
         industry: createTenantDto.industry,
         country: createTenantDto.country || 'GH',
         timezone: createTenantDto.timezone || 'Africa/Accra',
-        status: createTenantDto.status || 'TRIAL',
+        status: (createTenantDto.status as any) || 'TRIAL',
         billingPlan: createTenantDto.billingPlan || 'trial',
         maxUsers: createTenantDto.maxUsers || 50,
-        users: {
-          create: {
-            email: createTenantDto.adminEmail,
-            password: hashedPassword,
-            firstName: createTenantDto.adminFirstName,
-            lastName: createTenantDto.adminLastName,
-            userRoles: {
-              create: {
-                role: {
-                  connectOrCreate: {
-                    where: {
-                      tenantId_code: {
-                        tenantId: '', // Will be set after tenant creation
-                        code: 'TENANT_ADMIN',
-                      },
-                    },
-                    create: {
-                      tenantId: '', // Will be set after tenant creation
-                      name: 'Tenant Admin',
-                      code: 'TENANT_ADMIN',
-                      permissions: ['*'],
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
       },
     });
 
     // Create default roles for tenant
     await this.createDefaultRoles(tenant.id);
 
-    // Update the admin user's role
+    // Get the admin role
     const adminRole = await this.prisma.role.findFirst({
       where: {
         tenantId: tenant.id,
@@ -71,23 +44,25 @@ export class TenantsService {
       },
     });
 
-    if (adminRole) {
-      const adminUser = await this.prisma.user.findFirst({
-        where: {
-          tenantId: tenant.id,
-          email: createTenantDto.adminEmail,
-        },
-      });
+    if (!adminRole) {
+      throw new Error('Failed to create admin role');
+    }
 
-      if (adminUser) {
-        await this.prisma.userRole.create({
-          data: {
-            userId: adminUser.id,
+    // Create admin user
+    const adminUser = await this.prisma.user.create({
+      data: {
+        tenantId: tenant.id,
+        email: createTenantDto.adminEmail,
+        password: hashedPassword,
+        firstName: createTenantDto.adminFirstName,
+        lastName: createTenantDto.adminLastName,
+        userRoles: {
+          create: {
             roleId: adminRole.id,
           },
-        });
-      }
-    }
+        },
+      },
+    });
 
     return tenant;
   }
@@ -179,9 +154,18 @@ export class TenantsService {
   async update(id: string, updateTenantDto: UpdateTenantDto) {
     await this.findOne(id);
 
+    const updateData: any = {};
+    if (updateTenantDto.name !== undefined) updateData.name = updateTenantDto.name;
+    if (updateTenantDto.industry !== undefined) updateData.industry = updateTenantDto.industry;
+    if (updateTenantDto.country !== undefined) updateData.country = updateTenantDto.country;
+    if (updateTenantDto.timezone !== undefined) updateData.timezone = updateTenantDto.timezone;
+    if (updateTenantDto.status !== undefined) updateData.status = updateTenantDto.status as any;
+    if (updateTenantDto.billingPlan !== undefined) updateData.billingPlan = updateTenantDto.billingPlan;
+    if (updateTenantDto.maxUsers !== undefined) updateData.maxUsers = updateTenantDto.maxUsers;
+
     return this.prisma.tenant.update({
       where: { id },
-      data: updateTenantDto,
+      data: updateData,
     });
   }
 

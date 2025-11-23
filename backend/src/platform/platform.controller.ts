@@ -22,7 +22,7 @@ export class PlatformController {
   @Post('tenants/:id/impersonate')
   @Roles('PLATFORM_SUPER_ADMIN')
   @ApiOperation({ summary: 'Impersonate tenant admin (for support)' })
-  impersonate(@Request() req, @Param('id') id: string) {
+  impersonate(@Request() req: any, @Param('id') id: string) {
     return this.platformService.impersonateTenant(req.user.id, id);
   }
 }
